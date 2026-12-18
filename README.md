@@ -1,0 +1,85 @@
+# 타로 우체국 · 공식 웹사이트 (`@tarot.post.kr`)
+
+따뜻한 크림 한지 배경(`#F6F1E7`) · 딥그린(`#18372C`) · 버건디(`#7A2433`) · 앤틱 골드(`#B5945B`) · 실링왁스 봉투 감성의 정적 단일 페이지 사이트입니다.
+외부 빌드 도구 없이 `index.html` + `css/` + `js/` + `data/` + `assets/` 만으로 동작합니다.
+
+- 배포 기준 URL: `https://555555788888.github.io/tarot-post-kr/`
+- 폰트: **Jua** (Google Fonts CDN) + **NanumSquareRound** (jsDelivr CDN, `@kfonts/nanum-square-round@0.2.0`)
+- 외부 API·키·비밀값 없음 (모든 리딩 데이터는 저장소 안에 내장)
+
+## 파일 구조
+
+```
+tarot-post-site/
+├─ index.html               페이지 (히어로 + 3개 섹션 + 푸터 + 모바일 하단 3탭)
+├─ css/style.css            디자인·반응형·애니메이션 (모바일 ≤860px 하단 탭, ≤680px 단일 열)
+├─ js/tarot-data.js         메이저 아르카나 22장 리딩 데이터 + 엠블럼 SVG 22종
+├─ js/app.js                뽑기·Canvas 저장·띠별 운세·사연 우체통·스크롤 스파이
+├─ data/zodiac.json         오늘의 띠별 운세 12종 (2026-12-18 기준, 점수 97~65)
+├─ data/config.json         인스타 주소·DM 링크·사연 외부 전송 설정·복사 템플릿
+├─ assets/
+│  ├─ og-image.png          1200×630 OG/Twitter 카드
+│  ├─ favicon.svg · apple-touch-icon.png
+│  └─ tarot/                연인·별·은둔자 일러스트 (영상에 쓴 카드 아트 축소본 480×720)
+├─ tools/make_assets.py     OG 이미지·아이콘·카드 아트 재생성 스크립트 (배포에는 불필요)
+├─ robots.txt · sitemap.xml · .nojekyll
+```
+
+## 기능
+
+### 1) ✉️ 오늘의 편지 한 장 뽑기
+- 실링왁스가 찍힌 봉투 3장(1·2·3) 중 하나를 탭하면 봉투가 뒤집히며 타로 카드 + 편지가 공개됩니다.
+- 메이저 아르카나 **22장** (0 바보 ~ XXI 세계). 카드마다 `keywords` · `reality`(현실 팩폭) · `letter`(다정한 한 줄) 내장.
+- 연인(VI)·은둔자(IX)·별(XVII)은 일러스트 카드, 나머지 19장은 카드별 전용 엠블럼(딥그린 메달리온).
+- **다시 뽑기**: 방금 나온 카드를 제외하고 다시 뽑습니다.
+- **결과 카드 저장하기**: HTML5 Canvas로 인스타 스토리용 **1080×1920 PNG**를 즉석 렌더링해 다운로드합니다.
+  파일명 예: `타로우체국_오늘의편지_별_2026-12-18.png`.
+
+### 2) 🐉 내 띠 오늘의 운세 찾기
+- `data/zodiac.json`을 `fetch`해서 표시합니다. (2026-12-18 `render_zodiac.py`의 12띠 점수·조언 그대로)
+- 12띠 칩(전통 순서)을 누르면 상단 카드에 **순위 · 점수 · 현실 조언**이 크게 강조되고, 아래 1~12위 전체 순위에서도 같은 띠가 강조됩니다. 순위 행을 눌러도 선택됩니다.
+- 내일 데이터로 바꾸려면 `data/zodiac.json`의 `date` · `dateLabel` · `shortDate` · `items`만 교체하면 됩니다.
+  (`items` 각 항목: `rank`, `name`, `short`, `hanja`, `score`, `advice` — `short`는 `쥐·소·호랑이·토끼·용·뱀·말·양·원숭이·닭·개·돼지`)
+
+### 3) 📮 고민 사연 우체통
+- 카테고리: 연애·재회 / 직장·진로 / 금전·소비 / 인간관계 / 기타, 닉네임(선택, 20자), 사연(필수, 600자).
+- "우체통에 편지 넣기" → 실링왁스 봉인 애니메이션 피드백 → `localStorage`(`tarot-post-sent-letters-v1`)의 **보낸 사연함**에 저장.
+- **"인스타 DM으로 보내기 위해 사연 복사"** 버튼으로 `copyTemplate` 형식의 글을 클립보드에 복사 → `인스타 DM 열기`(`https://ig.me/m/tarot.post.kr`)로 이동해 붙여넣기.
+- 보낸 사연함에서 사연별 복사·삭제 가능.
+
+#### 나중에 외부 전송을 켜려면 (`data/config.json`)
+```jsonc
+"letterbox": {
+  "endpoint": "https://…",          // 있으면 여기로 JSON POST {category, nickname, message, createdAt}
+  "googleFormUrl": "https://docs.google.com/forms/d/e/…/formResponse",
+  "googleFormFields": {              // 구글 폼의 entry.* ID 3개를 넣으면 폼으로도 전송
+    "category": "entry.111111111",
+    "nickname": "entry.222222222",
+    "message": "entry.333333333"
+  }
+}
+```
+- `endpoint` 또는 `googleFormUrl`이 비어 있으면 기기 보관 + 복사 안내만 합니다.
+- 외부 전송이 실패해도 사연은 기기에 보관되고, 복사·DM 안내가 표시됩니다.
+
+## 로컬에서 보기 / 다시 검수하기
+
+```bash
+cd /workspace
+python3 -m http.server 8765 --bind 127.0.0.1 --directory downloads/tarot-post-site &
+# (같은 셸 호출 안에서)
+export LD_LIBRARY_PATH=/workspace/.chromedeps
+python3 downloads/tarot-post-site-qa/tools/qa_playwright.py   # 모바일 390×844 · 데스크톱 1440×900
+python3 downloads/tarot-post-site-qa/tools/qa_all_cards.py    # 아르카나 22장 전체 순회
+```
+> 서버와 스크립트는 같은 셸 호출 안에서 실행해야 합니다(호출이 끝나면 백그라운드 프로세스가 정리됨).
+> QA 결과물은 `downloads/tarot-post-site-qa/` 에 저장됩니다.
+
+## GitHub Pages 배포 메모 (저장소 생성 후)
+
+1. GitHub에서 공개 저장소 `tarot-post-kr` 생성 (Pickle GitHub 앱 토큰에는 `repo create` 권한이 없어 대표님 확인 후 진행).
+2. 이 폴더(`downloads/tarot-post-site/`) 내용을 `main`에 푸시 → Settings → Pages → `main` / root.
+3. `og:url`, `canonical`, `og:image`, `twitter:image`, `robots.txt`, `sitemap.xml`은 이미
+   `https://555555788888.github.io/tarot-post-kr/` 기준의 절대 주소로 맞춰 두었습니다.
+   (저장소·계정이 달라지면 `index.html` head의 5개 주소와 `robots.txt`·`sitemap.xml`만 바꾸면 됩니다.)
+4. `.nojekyll` 포함되어 있어 그대로 정적 서빙됩니다.

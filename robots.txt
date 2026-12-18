@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://555555788888.github.io/tarot-post-kr/sitemap.xml

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>타로 우체국 · @tarot.post.kr — 오늘의 편지 한 장</title>
+<meta name="description" content="타로 우체국 공식 홈페이지. 실링왁스 봉투에서 오늘의 편지 한 장 뽑기, 내 띠 오늘의 운세, 고민 사연 우체통까지. @tarot.post.kr">
+<meta name="theme-color" content="#18372C">
+<meta name="color-scheme" content="light">
+<meta name="author" content="타로 우체국">
+<link rel="canonical" href="https://555555788888.github.io/tarot-post-kr/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="타로 우체국">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://555555788888.github.io/tarot-post-kr/">
+<meta property="og:title" content="타로 우체국 · @tarot.post.kr — 오늘의 편지 한 장">
+<meta property="og:description" content="실링왁스 봉투에서 오늘의 타로 편지 한 장을 뽑아보세요. 내 띠 오늘의 운세와 고민 사연 우체통도 함께 있어요.">
+<meta property="og:image" content="https://555555788888.github.io/tarot-post-kr/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="타로 우체국 — 오늘, 당신에게 도착한 편지 한 장">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="타로 우체국 · @tarot.post.kr — 오늘의 편지 한 장">
+<meta name="twitter:description" content="실링왁스 봉투에서 오늘의 타로 편지 한 장을 뽑아보세요. 내 띠 오늘의 운세와 고민 사연 우체통도 함께 있어요.">
+<meta name="twitter:image" content="https://555555788888.github.io/tarot-post-kr/assets/og-image.png">
+<meta name="twitter:image:alt" content="타로 우체국 — 오늘, 당신에게 도착한 편지 한 장">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 공용 SVG defs (봉투 그라데이션 · 실링왁스) -->
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="envGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2F624F"/>
+      <stop offset="1" stop-color="#0F2820"/>
+    </linearGradient>
+    <radialGradient id="sealGrad" cx="35%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#AC3B50"/>
+      <stop offset=".55" stop-color="#7A2433"/>
+      <stop offset="1" stop-color="#521621"/>
+    </radialGradient>
+    <filter id="envShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#18372C" flood-opacity="0.3"/>
+    </filter>
+    <filter id="sealShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#2b0a10" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="paper-grain" aria-hidden="true"></div>
+
+<div class="page-frame" id="top">
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="타로 우체국 맨 위로">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="10" width="40" height="29" rx="7" fill="url(#envGrad)" stroke="#B5945B" stroke-width="1.8"/>
+        <path d="M8 14L24 28L40 14" fill="none" stroke="#EFD9A8" stroke-opacity=".7" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M8 35L24 28L40 35" fill="none" stroke="#EFD9A8" stroke-opacity=".45" stroke-width="1.4" stroke-linejoin="round"/>
+        <circle cx="24" cy="28" r="6.4" fill="url(#sealGrad)" stroke="#EFD9A8" stroke-opacity=".5" stroke-width="1"/>
+      </svg>
+      <span class="brand-text">
+        <strong>타로 우체국</strong>
+        <small>@tarot.post.kr</small>
+      </span>
+    </a>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <a class="nav-link is-active" href="#letter" data-nav="letter">✉️ 편지 뽑기</a>
+      <a class="nav-link" href="#zodiac" data-nav="zodiac">🐉 띠별 운세</a>
+      <a class="nav-link" href="#letterbox" data-nav="letterbox">📮 사연 우체통</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ───────────── HERO ───────────── -->
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="date-chip" id="hero-date">12.18 금요일</p>
+      <h1 id="hero-title">
+        <span class="hero-line1">오늘, 당신에게</span>
+        <span class="hero-line2">도착한 편지 한 장</span>
+      </h1>
+      <p class="hero-sub">실링왁스로 봉인된 편지 세 통 중<br class="br-wide"> 마음이 가는 한 통을 골라 보세요.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#letter">편지 뽑으러 가기</a>
+        <a class="btn btn-ghost" href="#zodiac">오늘의 띠별 운세 보기</a>
+      </div>
+      <div class="hero-envelope" aria-hidden="true">
+        <svg viewBox="0 0 220 170" role="presentation">
+          <g filter="url(#envShadow)">
+            <rect x="8" y="8" width="204" height="154" rx="16" fill="url(#envGrad)" stroke="#E9CE96" stroke-width="2.5"/>
+          </g>
+          <path d="M24 22 L110 102 L196 22" fill="none" stroke="#A9C6B6" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 148 L110 102 L196 148" fill="none" stroke="#E9CE96" stroke-opacity=".5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g filter="url(#sealShadow)">
+            <circle cx="110" cy="102" r="28" fill="url(#sealGrad)" stroke="#E2BE84" stroke-opacity=".6" stroke-width="1.6"/>
+            <circle cx="110" cy="102" r="21" fill="none" stroke="#F3DCA6" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="3 4"/>
+            <path d="M118 90A15 15 0 1 0 118 114A11.5 11.5 0 1 1 118 90Z" fill="#F7E6BE" opacity=".92"/>
+            <path d="M122 95l1.6 3.6 3.6 1.6-3.6 1.6-1.6 3.6-1.6-3.6-3.6-1.6 3.6-1.6z" fill="#F7E6BE" opacity=".92"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ───────────── 01 · 오늘의 편지 한 장 뽑기 ───────────── -->
+    <section class="section" id="letter" aria-labelledby="letter-title">
+      <div class="section-head">
+        <span class="section-tag">01 · 오늘의 편지</span>
+        <h2 id="letter-title">편지 한 장 뽑기</h2>
+        <p>오늘 당신에게 도착할 메이저 아르카나 한 장. 봉인된 편지 1 · 2 · 3 중 하나를 탭해 열어 보세요.</p>
+      </div>
+
+      <div class="pick-board" id="pick-board">
+        <button class="envelope-btn" type="button" data-slot="1" aria-label="1번 편지 봉투 열기">
+          <svg class="envelope-art" viewBox="0 0 220 170" aria-hidden="true">
+            <g filter="url(#envShadow)">
+              <rect x="8" y="8" width="204" height="154" rx="16" fill="url(#envGrad)" stroke="#E9CE96" stroke-width="2.5"/>
+            </g>
+            <path d="M24 22 L110 102 L196 22" fill="none" stroke="#A9C6B6" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M24 148 L110 102 L196 148" fill="none" stroke="#E9CE96" stroke-opacity=".5" stroke-width="2.2" stroke-linejoin="round"/>
+            <g filter="url(#sealShadow)">
+              <circle cx="110" cy="102" r="27" fill="url(#sealGrad)" stroke="#E2BE84" stroke-opacity=".6" stroke-width="1.6"/>
+              <circle cx="110" cy="102" r="20.5" fill="none" stroke="#F3DCA6" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3 4"/>
+              <text x="110" y="103" text-anchor="middle" dominant-baseline="central" font-family="Jua, 'NanumSquareRound', sans-serif" font-size="31" fill="#F7E6BE">1</text>
+            </g>
+          </svg>
+          <span class="envelope-label">1번 편지</span>
+        </button>
+        <button class="envelope-btn" type="button" data-slot="2" aria-label="2번 편지 봉투 열기">
+          <svg class="envelope-art" viewBox="0 0 220 170" aria-hidden="true">
+            <g filter="url(#envShadow)">
+              <rect x="8" y="8" width="204" height="154" rx="16" fill="url(#envGrad)" stroke="#E9CE96" stroke-width="2.5"/>
+            </g>
+            <path d="M24 22 L110 102 L196 22" fill="none" stroke="#A9C6B6" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M24 148 L110 102 L196 148" fill="none" stroke="#E9CE96" stroke-opacity=".5" stroke-width="2.2" stroke-linejoin="round"/>
+            <g filter="url(#sealShadow)">
+              <circle cx="110" cy="102" r="27" fill="url(#sealGrad)" stroke="#E2BE84" stroke-opacity=".6" stroke-width="1.6"/>
+              <circle cx="110" cy="102" r="20.5" fill="none" stroke="#F3DCA6" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3 4"/>
+              <text x="110" y="103" text-anchor="middle" dominant-baseline="central" font-family="Jua, 'NanumSquareRound', sans-serif" font-size="31" fill="#F7E6BE">2</text>
+            </g>
+          </svg>
+          <span class="envelope-label">2번 편지</span>
+        </button>
+        <button class="envelope-btn" type="button" data-slot="3" aria-label="3번 편지 봉투 열기">
+          <svg class="envelope-art" viewBox="0 0 220 170" aria-hidden="true">
+            <g filter="url(#envShadow)">
+              <rect x="8" y="8" width="204" height="154" rx="16" fill="url(#envGrad)" stroke="#E9CE96" stroke-width="2.5"/>
+            </g>
+            <path d="M24 22 L110 102 L196 22" fill="none" stroke="#A9C6B6" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M24 148 L110 102 L196 148" fill="none" stroke="#E9CE96" stroke-opacity=".5" stroke-width="2.2" stroke-linejoin="round"/>
+            <g filter="url(#sealShadow)">
+              <circle cx="110" cy="102" r="27" fill="url(#sealGrad)" stroke="#E2BE84" stroke-opacity=".6" stroke-width="1.6"/>
+              <circle cx="110" cy="102" r="20.5" fill="none" stroke="#F3DCA6" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3 4"/>
+              <text x="110" y="103" text-anchor="middle" dominant-baseline="central" font-family="Jua, 'NanumSquareRound', sans-serif" font-size="31" fill="#F7E6BE">3</text>
+            </g>
+          </svg>
+          <span class="envelope-label">3번 편지</span>
+        </button>
+      </div>
+
+      <div class="reveal" id="reveal" hidden>
+        <div class="reveal-grid" id="reveal-grid">
+          <div class="tarot-card-wrap">
+            <div class="tarot-card" id="tarot-card" aria-hidden="true"></div>
+          </div>
+          <div class="letter-sheet">
+            <p class="letter-meta"><span id="letter-date">12.18 금요일</span> · 오늘 도착한 편지</p>
+            <h3 class="letter-card-name" id="card-name"></h3>
+            <div class="card-keywords" id="card-keywords"></div>
+            <div class="quote-block reality">
+              <span class="quote-label">현실 팩폭</span>
+              <p id="card-reality"></p>
+            </div>
+            <div class="quote-block letter-line">
+              <span class="quote-label">다정한 한 줄</span>
+              <p id="card-letter"></p>
+            </div>
+            <div class="reveal-actions">
+              <button class="btn btn-primary" type="button" id="btn-save">결과 카드 저장하기 <span class="btn-sub">PNG</span></button>
+              <button class="btn btn-ghost" type="button" id="btn-redraw">다시 뽑기 ↻</button>
+            </div>
+            <p class="save-hint" id="save-hint">인스타 스토리(1080×1920)에 바로 올릴 수 있는 이미지로 저장돼요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── 02 · 내 띠 오늘의 운세 찾기 ───────────── -->
+    <section class="section" id="zodiac" aria-labelledby="zodiac-title">
+      <div class="section-head">
+        <span class="section-tag">02 · 오늘의 띠별 운세</span>
+        <h2 id="zodiac-title">내 띠 오늘의 운세 찾기</h2>
+        <p id="zodiac-sub">12.18 금요일 기준 · 1위부터 12위까지</p>
+      </div>
+
+      <div class="zodiac-chips" id="zodiac-chips" role="group" aria-label="12띠 선택"></div>
+
+      <div class="zodiac-spot is-empty" id="zodiac-spot" aria-live="polite">
+        <div class="spot-empty">
+          <span class="spot-empty-icon" aria-hidden="true">☽</span>
+          <p>내 띠를 선택하면 <strong>오늘의 순위 · 점수 · 현실 조언</strong>이 여기에 크게 표시돼요.</p>
+          <span class="spot-empty-sub">아래 12띠 칩 중 내 띠를 눌러 보세요</span>
+        </div>
+      </div>
+
+      <div class="ranking-head">
+        <h3>오늘의 1~12위 전체 순위</h3>
+        <span id="ranking-date">12.18 금요일</span>
+      </div>
+      <ol class="ranking-list" id="ranking-list" aria-label="오늘의 띠별 운세 1위부터 12위"></ol>
+    </section>
+
+    <!-- ───────────── 03 · 고민 사연 우체통 ───────────── -->
+    <section class="section" id="letterbox" aria-labelledby="letterbox-title">
+      <div class="section-head">
+        <span class="section-tag">03 · 고민 사연 우체통</span>
+        <h2 id="letterbox-title">고민 사연 우체통</h2>
+        <p>말 못 한 고민, 우체통에 넣어 주세요.<br class="br-wide"> 타로 우체국이 편지로 답장을 준비해요.</p>
+      </div>
+
+      <form class="letterbox-form" id="letter-form" novalidate>
+        <fieldset class="field-group">
+          <legend class="field-label">고민 카테고리 <span class="req">필수</span></legend>
+          <div class="cat-chips" id="cat-chips">
+            <label class="cat-chip"><input type="radio" name="category" value="연애·재회"><span>💌 연애·재회</span></label>
+            <label class="cat-chip"><input type="radio" name="category" value="직장·진로"><span>💼 직장·진로</span></label>
+            <label class="cat-chip"><input type="radio" name="category" value="금전·소비"><span>💰 금전·소비</span></label>
+            <label class="cat-chip"><input type="radio" name="category" value="인간관계"><span>🫂 인간관계</span></label>
+            <label class="cat-chip"><input type="radio" name="category" value="기타"><span>✉️ 기타</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field-group">
+          <label class="field-label" for="nickname">닉네임 <span class="opt">선택</span></label>
+          <input class="text-input" type="text" id="nickname" name="nickname" maxlength="20" placeholder="답장받을 때 불러드릴 이름 (예: 별님)" autocomplete="nickname">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="story">사연 <span class="req">필수</span></label>
+          <textarea class="text-input" id="story" name="story" maxlength="600" rows="6" placeholder="오늘 마음을 무겁게 한 일, 누구에게도 못 한 얘기를 편하게 적어 주세요."></textarea>
+          <div class="story-counter"><span id="story-count">0</span> / 600자</div>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+
+        <button class="btn btn-primary btn-block" type="submit" id="btn-submit">우체통에 편지 넣기 ✉️</button>
+        <p class="form-note">보낸 사연은 이 기기의 <strong>보낸 사연함</strong>에만 보관돼요. 인스타 DM으로 보내려면 제출 후 <strong>사연 복사</strong> 버튼을 눌러 주세요.</p>
+      </form>
+
+      <div class="seal-feedback" id="seal-feedback" hidden aria-live="polite">
+        <div class="seal-stamp" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" fill="url(#sealGrad)" stroke="#E4C68D" stroke-width="3"/>
+            <circle cx="60" cy="60" r="42" fill="none" stroke="#F3DCA6" stroke-opacity=".55" stroke-width="2" stroke-dasharray="4 5"/>
+            <path d="M42 62 L55 75 L80 47" fill="none" stroke="#F7E6BE" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="seal-title">편지가 우체통에 봉인됐어요!</h3>
+        <p class="seal-desc" id="seal-desc">사연이 기기의 보낸 사연함에 안전하게 보관됐어요.</p>
+        <div class="seal-summary" id="seal-summary"></div>
+        <div class="seal-actions">
+          <button class="btn btn-primary" type="button" id="btn-copy-letter">인스타 DM으로 보내기 위해 사연 복사</button>
+          <a class="btn btn-ghost" id="btn-dm-link" href="https://ig.me/m/tarot.post.kr" target="_blank" rel="noopener">인스타 DM 열기 ↗</a>
+          <button class="btn btn-text" type="button" id="btn-new-letter">새 사연 쓰기</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status"></p>
+      </div>
+
+      <div class="sentbox" id="sentbox">
+        <div class="sentbox-head">
+          <h3>내 기기의 보낸 사연함</h3>
+          <span class="sent-count" id="sent-count">0통</span>
+        </div>
+        <ul class="sent-list" id="sent-list"></ul>
+        <p class="sent-empty" id="sent-empty">아직 보낸 사연이 없어요. 첫 사연을 남겨 보세요.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <svg class="footer-seal" viewBox="0 0 80 80" aria-hidden="true">
+      <circle cx="40" cy="40" r="35" fill="url(#sealGrad)" stroke="#E4C68D" stroke-width="2"/>
+      <circle cx="40" cy="40" r="27" fill="none" stroke="#F3DCA6" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="3 4"/>
+      <path d="M47 28A14 14 0 1 0 47 52A10.5 10.5 0 1 1 47 28Z" fill="#F7E6BE"/>
+      <path d="M51 33l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#F7E6BE"/>
+    </svg>
+    <p class="footer-brand">타로 우체국 · <a href="https://www.instagram.com/tarot.post.kr/" target="_blank" rel="noopener" data-instagram-link>@tarot.post.kr</a></p>
+    <p class="footer-note">오늘의 편지 한 장이 당신의 하루를 조금 더 다정하게 만들기를.</p>
+    <a class="btn btn-insta" href="https://www.instagram.com/tarot.post.kr/" target="_blank" rel="noopener" data-instagram-link>인스타그램에서 보기 ↗</a>
+    <p class="footer-copy">© 타로 우체국 · 오늘의 편지는 아침마다 새로 도착해요</p>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="모바일 주요 메뉴">
+    <a class="bottom-link is-active" href="#letter" data-nav="letter"><span class="bn-ico">✉️</span><span>편지 뽑기</span></a>
+    <a class="bottom-link" href="#zodiac" data-nav="zodiac"><span class="bn-ico">🐉</span><span>띠별 운세</span></a>
+    <a class="bottom-link" href="#letterbox" data-nav="letterbox"><span class="bn-ico">📮</span><span>사연 우체통</span></a>
+  </nav>
+</div>
+
+<script src="js/tarot-data.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
