@@ -512,7 +512,7 @@ a:focus-visible, button:focus-visible, input:focus-visible + span {
   border-radius: 10px;
   overflow: hidden;
 }
-.tc-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.tc-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; background: #F6EBD6; }
 .tc-plate { text-align: center; padding: 8px 8px 17px; position: relative; z-index: 1; }
 .tc-en {
   display: block;
@@ -548,6 +548,24 @@ a:focus-visible, button:focus-visible, input:focus-visible + span {
   margin: 0 0 8px;
   line-height: 1.25;
 }
+.suit-badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  line-height: 1;
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin: 0 0 8px;
+  color: var(--burgundy);
+  background: rgba(122, 36, 51, .08);
+  border: 1px solid rgba(122, 36, 51, .3);
+}
+.suit-badge.is-wands { color: #9A4A1F; background: rgba(154, 74, 31, .09); border-color: rgba(154, 74, 31, .32); }
+.suit-badge.is-cups { color: #27617A; background: rgba(39, 97, 122, .09); border-color: rgba(39, 97, 122, .32); }
+.suit-badge.is-swords { color: #46526A; background: rgba(70, 82, 106, .09); border-color: rgba(70, 82, 106, .32); }
+.suit-badge.is-pentacles { color: #356339; background: rgba(53, 99, 57, .09); border-color: rgba(53, 99, 57, .32); }
 .letter-card-name .name-roman { color: var(--burgundy); font-size: .72em; margin-right: 8px; letter-spacing: 1px; }
 .card-keywords { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 .kw-chip {

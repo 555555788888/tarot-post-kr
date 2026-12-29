@@ -74,7 +74,15 @@
       parts.forEach(function (p) { o[p.type] = p.value; });
       return o;
     } catch (e) {
-      return { year: '2026', month: '12', day: '18', weekday: '금요일' };
+      // Intl 시간대를 못 쓰는 환경: UTC+9로 직접 계산
+      var k = new Date(date.getTime() + 9 * 3600 * 1000);
+      var wds = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+      return {
+        year: String(k.getUTCFullYear()),
+        month: String(k.getUTCMonth() + 1),
+        day: String(k.getUTCDate()),
+        weekday: wds[k.getUTCDay()]
+      };
     }
   }
 
@@ -150,10 +158,11 @@
     el.classList.toggle('has-art', !!card.art);
     el.classList.toggle('is-long', Array.from(card.kr).length >= 6);
     var visual = card.art
-      ? '<div class="tc-photo-wrap"><img class="tc-photo" src="' + escapeHtml(card.art) + '" alt="" decoding="async"></div>'
+      ? '<div class="tc-photo-wrap"><img class="tc-photo" src="' + escapeHtml(card.art) + '" alt="' + escapeHtml(card.kr) + ' 카드" decoding="async"></div>'
       : '<div class="tc-medallion">' + emblemSvg(card.emblem, '#F3DCA6') + '</div>';
+    var topLabel = card.suit === 'major' ? card.roman : (card.suitKr || '') + ' · ' + card.roman;
     el.innerHTML =
-      '<div class="tc-top">' + escapeHtml(card.roman) + '</div>' +
+      '<div class="tc-top">' + escapeHtml(topLabel) + '</div>' +
       '<div class="tc-visual">' + visual + '</div>' +
       '<div class="tc-plate"><span class="tc-en">' + escapeHtml(card.en) + '</span>' +
       '<strong class="tc-kr">' + escapeHtml(card.kr) + '</strong></div>';
@@ -176,7 +185,20 @@
 
     var nameEl = $('#card-name');
     if (nameEl) {
-      nameEl.innerHTML = '<span class="name-roman">' + escapeHtml(card.roman) + '</span>' + escapeHtml(card.kr);
+      var nameHtml = escapeHtml(card.kr);
+      if (card.suit === 'major') nameHtml = '<span class="name-roman">' + escapeHtml(card.roman) + '</span>' + nameHtml;
+      nameEl.innerHTML = nameHtml;
+    }
+    var suitEl = $('#card-suit');
+    if (suitEl) {
+      var suitMeta = (window.TAROT_SUITS && window.TAROT_SUITS[card.suit]) || null;
+      suitEl.className = 'suit-badge is-' + (card.suit || 'major');
+      suitEl.textContent = (suitMeta && suitMeta.kr) || card.suitKr || '메이저';
+    }
+    var colEl = $('#card-collection');
+    if (colEl) {
+      var deckLen = (window.TAROT_CARDS && window.TAROT_CARDS.length) || 78;
+      colEl.textContent = deckLen + '장 중 오늘의 편지';
     }
     var kwEl = $('#card-keywords');
     if (kwEl) {
@@ -391,13 +413,13 @@
     return lines.length ? lines : [''];
   }
 
-  function drawImageCover(ctx, img, x, y, w, h) {
+  function drawImageContain(ctx, img, x, y, w, h) {
+    // 카드 도안(테두리 포함)을 잘리지 않게 통째로 맞춘다
     var ir = img.width / img.height;
     var r = w / h;
-    var sw, sh, sx, sy;
-    if (ir > r) { sh = img.height; sw = sh * r; sx = (img.width - sw) / 2; sy = 0; }
-    else { sw = img.width; sh = sw / r; sx = 0; sy = (img.height - sh) / 2; }
-    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    var dw, dh;
+    if (ir > r) { dw = w; dh = w / ir; } else { dh = h; dw = h * ir; }
+    ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
   }
 
   function drawPaperSpeckle(ctx, W, H) {
@@ -484,7 +506,9 @@
       ctx.save();
       roundRectPath(ctx, boxX, boxY, boxW, boxH, 16);
       ctx.clip();
-      drawImageCover(ctx, artImg, boxX, boxY, boxW, boxH);
+      ctx.fillStyle = '#F6EBD6';
+      ctx.fillRect(boxX, boxY, boxW, boxH);
+      drawImageContain(ctx, artImg, boxX, boxY, boxW, boxH);
       ctx.restore();
 
       // plate divider
@@ -499,7 +523,8 @@
       ctx.textBaseline = 'alphabetic';
       ctx.fillStyle = C.goldDark;
       ctx.font = '800 21px NanumSquareRound, sans-serif';
-      drawTrackedText(ctx, card.roman + ' · ' + card.en, x + w / 2, y + h - 112, 2.2);
+      var plateLine = card.suit === 'major' ? (card.roman + ' · ' + card.en) : card.en;
+      drawTrackedText(ctx, plateLine, x + w / 2, y + h - 112, 2.2);
       ctx.fillStyle = C.green;
       var krSizeA = 62;
       ctx.font = '400 ' + krSizeA + 'px Jua, NanumSquareRound, sans-serif';
@@ -602,7 +627,7 @@
     ctx.stroke();
 
     // 날짜 칩
-    var chipText = todayShortKR() + ' · 타로 우체국';
+    var chipText = todayShortKR() + ' · 타로 우체국 · ' + (card.suitKr || '메이저');
     ctx.font = '800 30px NanumSquareRound, sans-serif';
     var cw = ctx.measureText(chipText).width + 84;
     ctx.fillStyle = C.green;
@@ -673,7 +698,7 @@
     ctx.fillText('@tarot.post.kr', W / 2, footerY + 62);
     ctx.fillStyle = C.inkSoft;
     ctx.font = '800 23px NanumSquareRound, sans-serif';
-    ctx.fillText('타로 우체국 · 오늘의 편지 한 장', W / 2, footerY + 106);
+    ctx.fillText('타로 우체국 · 78장 중 오늘의 편지 한 장', W / 2, footerY + 106);
 
     return new Promise(function (resolve, reject) {
       canvas.toBlob(function (blob) {
@@ -684,15 +709,51 @@
   }
 
   /* ───────────────────────── 02 · 내 띠 오늘의 운세 찾기 ───────────────────────── */
+  function dayStamp(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return NaN;
+    return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+
+  function zodiacDaysOf(data) {
+    if (!data) return [];
+    if (Array.isArray(data.days) && data.days.length) {
+      return data.days.filter(function (d) { return d && Array.isArray(d.items) && d.items.length; });
+    }
+    // 예전 단일 날짜 형식 호환
+    if (Array.isArray(data.items) && data.items.length) return [data];
+    return [];
+  }
+
+  function pickZodiacDay(days, iso) {
+    // 오늘(KST) 날짜와 정확히 맞는 날을 고르고, 없으면 가장 가까운 날짜로 폴백
+    var exact = null;
+    var nearest = null;
+    var nearestDiff = Infinity;
+    var target = dayStamp(iso);
+    days.forEach(function (d) {
+      if (d.date === iso) exact = d;
+      var t = dayStamp(d.date);
+      if (isNaN(t) || isNaN(target)) return;
+      var diff = Math.abs(t - target);
+      if (diff < nearestDiff) { nearestDiff = diff; nearest = d; }
+    });
+    if (exact) return { day: exact, exact: true };
+    if (nearest) return { day: nearest, exact: false };
+    return { day: days[0], exact: false };
+  }
+
   async function loadZodiac() {
     var url = (state.config && state.config.zodiacDataUrl) || 'data/zodiac.json';
     try {
       var res = await fetch(url, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      var data = await res.json();
-      if (!data || !Array.isArray(data.items) || !data.items.length) throw new Error('zodiac data empty');
-      state.zodiac = data;
-      renderZodiac(data);
+      var raw = await res.json();
+      var days = zodiacDaysOf(raw);
+      if (!days.length) throw new Error('zodiac data empty');
+      var picked = pickZodiacDay(days, todayIso());
+      state.zodiac = picked.day;
+      renderZodiac(picked.day, picked.exact);
     } catch (err) {
       console.error('띠별 운세를 불러오지 못했어요.', err);
       var sub = $('#zodiac-sub');
@@ -700,9 +761,14 @@
     }
   }
 
-  function renderZodiac(data) {
+  function renderZodiac(data, isExact) {
     var sub = $('#zodiac-sub');
-    if (sub) sub.textContent = (data.dateLabel || data.shortDate || '') + ' 기준 · 1위부터 12위까지';
+    var dateLabel = data.dateLabel || data.shortDate || '';
+    if (sub) {
+      sub.textContent = isExact === false
+        ? dateLabel + ' 기준 · 1위부터 12위까지'
+        : dateLabel + ' 오늘의 운세 · 1위부터 12위까지';
+    }
     var rdate = $('#ranking-date');
     if (rdate) rdate.textContent = data.shortDate || data.dateLabel || '';
 

@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261230">
 </head>
 <body>
 
@@ -85,7 +85,7 @@
   <main>
     <!-- ───────────── HERO ───────────── -->
     <section class="hero" aria-labelledby="hero-title">
-      <p class="date-chip" id="hero-date">12.18 금요일</p>
+      <p class="date-chip" id="hero-date">오늘의 편지</p>
       <h1 id="hero-title">
         <span class="hero-line1">오늘, 당신에게</span>
         <span class="hero-line2">도착한 편지 한 장</span>
@@ -117,7 +117,7 @@
       <div class="section-head">
         <span class="section-tag">01 · 오늘의 편지</span>
         <h2 id="letter-title">편지 한 장 뽑기</h2>
-        <p>오늘 당신에게 도착할 메이저 아르카나 한 장. 봉인된 편지 1 · 2 · 3 중 하나를 탭해 열어 보세요.</p>
+        <p>메이저부터 완드 · 컵 · 소드 · 펜타클까지 78장의 타로 덱에서 오늘의 편지 한 장. 봉인된 편지 1 · 2 · 3 중 하나를 탭해 열어 보세요.</p>
       </div>
 
       <div class="pick-board" id="pick-board">
@@ -174,7 +174,8 @@
             <div class="tarot-card" id="tarot-card" aria-hidden="true"></div>
           </div>
           <div class="letter-sheet">
-            <p class="letter-meta"><span id="letter-date">12.18 금요일</span> · 오늘 도착한 편지</p>
+            <p class="letter-meta"><span id="letter-date">오늘</span> · <span id="card-collection">78장 중 오늘의 편지</span></p>
+            <span class="suit-badge is-major" id="card-suit">메이저</span>
             <h3 class="letter-card-name" id="card-name"></h3>
             <div class="card-keywords" id="card-keywords"></div>
             <div class="quote-block reality">
@@ -200,7 +201,7 @@
       <div class="section-head">
         <span class="section-tag">02 · 오늘의 띠별 운세</span>
         <h2 id="zodiac-title">내 띠 오늘의 운세 찾기</h2>
-        <p id="zodiac-sub">12.18 금요일 기준 · 1위부터 12위까지</p>
+        <p id="zodiac-sub">오늘의 운세 · 1위부터 12위까지</p>
       </div>
 
       <div class="zodiac-chips" id="zodiac-chips" role="group" aria-label="12띠 선택"></div>
@@ -215,7 +216,7 @@
 
       <div class="ranking-head">
         <h3>오늘의 1~12위 전체 순위</h3>
-        <span id="ranking-date">12.18 금요일</span>
+        <span id="ranking-date">오늘</span>
       </div>
       <ol class="ranking-list" id="ranking-list" aria-label="오늘의 띠별 운세 1위부터 12위"></ol>
     </section>
@@ -307,7 +308,7 @@
   </nav>
 </div>
 
-<script src="js/tarot-data.js"></script>
-<script src="js/app.js" defer></script>
+<script src="js/tarot-data.js?v=20261230"></script>
+<script src="js/app.js?v=20261230" defer></script>
 </body>
 </html>
