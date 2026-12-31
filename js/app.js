@@ -1,7 +1,7 @@
 /* 타로 우체국 (@tarot.post.kr) — 공식 웹사이트 스크립트
  * 1) 오늘의 편지 한 장 뽑기 (+ 결과 카드 PNG 저장)
  * 2) 내 띠 오늘의 운세 찾기 (data/zodiac.json)
- * 3) 고민 사연 우체통 (Google Form 전송 + localStorage 보관 + 사연 복사)
+ * 3) 고민 사연 우체통 (Google Form 전송 + localStorage 보관 · 전송 실패 시에만 복사 대안)
  */
 (function () {
   'use strict';
@@ -984,7 +984,6 @@
         '</div>' +
         '<p class="sent-text">' + escapeHtml(l.message || '') + '</p>' +
         '<div class="sent-tools">' +
-          '<button class="mini-btn" type="button" data-action="copy">사연 복사</button>' +
           '<button class="mini-btn is-danger" type="button" data-action="delete">삭제</button>' +
         '</div>' +
       '</li>';
@@ -1022,15 +1021,18 @@
     state.currentLetter = letter;
 
     var desc = $('#seal-desc');
+    var fallback = $('#seal-fallback');
+    var failed = !!(delivered && delivered.external && !delivered.ok);
     if (desc) {
       if (delivered && delivered.external && delivered.ok) {
-        desc.textContent = '사연이 타로 우체국 우체통으로 안전하게 도착했어요. 답장은 인스타 DM으로 보내드릴게요.';
-      } else if (delivered && delivered.external && !delivered.ok) {
-        desc.textContent = '지금은 전송이 잘 안 돼서 이 기기의 보낸 사연함에 보관했어요. 사연 복사 버튼으로 복사해서 인스타 DM으로 보내 주세요.';
+        desc.textContent = '사연이 타로 우체국 우체통으로 안전하게 도착했어요. 소중히 읽고 답장해 드릴게요.';
+      } else if (failed) {
+        desc.textContent = '지금은 우체통 전송이 잘 안 돼서 이 기기의 보낸 사연함에 보관했어요.';
       } else {
-        desc.textContent = '사연이 이 기기의 보낸 사연함에 안전하게 보관됐어요. 인스타 DM으로 보내려면 아래 복사 버튼을 눌러 주세요.';
+        desc.textContent = '사연이 이 기기의 보낸 사연함에 안전하게 보관됐어요.';
       }
     }
+    if (fallback) fallback.hidden = !failed;
 
     var sum = $('#seal-summary');
     if (sum) {
@@ -1101,7 +1103,7 @@
       if (btnSubmit) { btnSubmit.disabled = false; btnSubmit.textContent = originalLabel || '우체통에 편지 넣기 ✉️'; }
 
       if (!saved) {
-        // 저장 공간을 못 쓴 경우에도 복사·DM은 가능하게 피드백을 띄운다
+        // 저장 공간을 못 쓴 경우에도 피드백은 그대로 띄운다
         console.warn('localStorage에 사연을 저장하지 못했어요.');
       }
       showSealFeedback(letter, delivered);
@@ -1113,7 +1115,7 @@
         var ok = await copyText(buildCopyText(state.currentLetter));
         if (copyStatus) {
           if (ok) {
-            copyStatus.textContent = '사연이 복사됐어요! 인스타 DM을 열어 붙여넣어 보내 주세요.';
+            copyStatus.textContent = '사연이 복사됐어요. 인스타그램 메시지에 붙여넣어 주세요.';
             copyStatus.classList.remove('is-error');
           } else {
             copyStatus.textContent = '복사가 잘 안 됐어요. 사연을 길게 눌러 직접 복사해 주세요.';
@@ -1149,11 +1151,7 @@
         arr.forEach(function (l) { if (l && l.id === id) letter = l; });
         if (!letter) return;
 
-        if (btn.getAttribute('data-action') === 'copy') {
-          var ok = await copyText(buildCopyText(letter));
-          btn.textContent = ok ? '복사됨!' : '복사 실패';
-          window.setTimeout(function () { btn.textContent = '사연 복사'; }, 1600);
-        } else if (btn.getAttribute('data-action') === 'delete') {
+        if (btn.getAttribute('data-action') === 'delete') {
           var next = readLetters().filter(function (l) { return l && l.id !== id; });
           writeLetters(next);
           renderSentbox();

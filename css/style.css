@@ -1010,6 +1010,11 @@ textarea.text-input { resize: vertical; min-height: 148px; }
 .seal-actions .btn { padding: 13px 20px; font-size: 15px; }
 .copy-status { min-height: 22px; margin: 12px 0 0; font-size: 13.5px; font-weight: 800; color: var(--green); }
 .copy-status.is-error { color: var(--burgundy); }
+.seal-fallback { margin: 16px auto 0; max-width: 460px; }
+.seal-fallback[hidden] { display: none; }
+.seal-fallback-text { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: #6a7a70; line-height: 1.6; }
+.seal-fallback-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.seal-fallback-actions .btn { padding: 11px 16px; font-size: 14px; }
 
 .sentbox { max-width: 660px; margin: 28px auto 0; padding-top: 22px; border-top: 1px dashed rgba(181, 148, 91, .7); }
 .sentbox-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }

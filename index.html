@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261230">
+<link rel="stylesheet" href="css/style.css?v=20261231b">
 </head>
 <body>
 
@@ -255,7 +255,7 @@
         <p class="form-error" id="form-error" role="alert" hidden></p>
 
         <button class="btn btn-primary btn-block" type="submit" id="btn-submit">우체통에 편지 넣기 ✉️</button>
-        <p class="form-note">보낸 사연은 <strong>타로 우체국 우체통</strong>으로 안전하게 도착해요. 이 기기의 <strong>보낸 사연함</strong>에도 함께 보관돼요. 인스타 DM으로도 보내고 싶다면 제출 후 <strong>사연 복사</strong> 버튼을 눌러 주세요.</p>
+        <p class="form-note">보낸 사연은 <strong>타로 우체국 우체통</strong>으로 안전하게 도착해요. 이 기기의 <strong>보낸 사연함</strong>에도 함께 보관돼요.</p>
       </form>
 
       <div class="seal-feedback" id="seal-feedback" hidden aria-live="polite">
@@ -267,14 +267,20 @@
           </svg>
         </div>
         <h3 class="seal-title">편지가 우체통에 봉인됐어요!</h3>
-        <p class="seal-desc" id="seal-desc">사연이 타로 우체국 우체통으로 안전하게 도착했어요.</p>
+        <p class="seal-desc" id="seal-desc">사연이 타로 우체국 우체통으로 안전하게 도착했어요. 소중히 읽고 답장해 드릴게요.</p>
         <div class="seal-summary" id="seal-summary"></div>
         <div class="seal-actions">
-          <button class="btn btn-primary" type="button" id="btn-copy-letter">인스타 DM으로 보내기 위해 사연 복사</button>
-          <a class="btn btn-ghost" id="btn-dm-link" href="https://ig.me/m/tarot.post.kr" target="_blank" rel="noopener">인스타 DM 열기 ↗</a>
-          <button class="btn btn-text" type="button" id="btn-new-letter">새 사연 쓰기</button>
+          <button class="btn btn-primary" type="button" id="btn-new-letter">새 사연 쓰기</button>
+          <a class="btn btn-ghost" id="btn-insta-profile" href="https://www.instagram.com/tarot.post.kr/" target="_blank" rel="noopener" data-instagram-link>@tarot.post.kr 구경하기 ↗</a>
         </div>
-        <p class="copy-status" id="copy-status" role="status"></p>
+        <div class="seal-fallback" id="seal-fallback" hidden>
+          <p class="seal-fallback-text">우체통 전송이 계속 안 되면, 아래 사연을 복사해 인스타그램 <strong>@tarot.post.kr</strong> 메시지로 남겨 주세요.</p>
+          <div class="seal-fallback-actions">
+            <button class="btn btn-ghost" type="button" id="btn-copy-letter">사연 복사</button>
+            <a class="btn btn-ghost" id="btn-dm-link" href="https://ig.me/m/tarot.post.kr" target="_blank" rel="noopener">인스타그램 메시지 열기 ↗</a>
+          </div>
+          <p class="copy-status" id="copy-status" role="status"></p>
+        </div>
       </div>
 
       <div class="sentbox" id="sentbox">
@@ -309,6 +315,6 @@
 </div>
 
 <script src="js/tarot-data.js?v=20261230"></script>
-<script src="js/app.js?v=20261231" defer></script>
+<script src="js/app.js?v=20261231b" defer></script>
 </body>
 </html>
