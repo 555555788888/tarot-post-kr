@@ -20,7 +20,7 @@
       endpointMethod: 'POST',
       googleFormUrl: '',
       googleFormFields: { category: '', nickname: '', message: '' },
-      copyTemplate: '📮 타로 우체국 고민 사연\n• 분류: {category}\n• 닉네임: {nickname}\n• 사연: {message}\n\n(인스타 DM @tarot.post.kr 로 답장드려요!)'
+      copyTemplate: '📮 타로 우체국 고민 사연\n• 분류: {category}\n• 닉네임: {nickname}\n• 사연: {message}'
     }
   };
 
