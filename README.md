@@ -47,24 +47,17 @@ tarot-post-site/
 
 ### 3) 📮 고민 사연 우체통
 - 카테고리: 연애·재회 / 직장·진로 / 금전·소비 / 인간관계 / 기타, 닉네임(선택, 20자), 사연(필수, 600자).
-- "우체통에 편지 넣기" → 실링왁스 봉인 애니메이션 피드백 → `localStorage`(`tarot-post-sent-letters-v1`)의 **보낸 사연함**에 저장.
-- **"인스타 DM으로 보내기 위해 사연 복사"** 버튼으로 `copyTemplate` 형식의 글을 클립보드에 복사 → `인스타 DM 열기`(`https://ig.me/m/tarot.post.kr`)로 이동해 붙여넣기.
+- "우체통에 편지 넣기" → **Google Form(`formResponse`)으로 사연 전송** → 타로 우체국 운영 계정의 비공개 응답 스프레드시트에 자동 저장 → 실링왁스 봉인 애니메이션 피드백.
+- 전송한 사연은 기기 `localStorage`(`tarot-post-sent-letters-v1`)의 **보낸 사연함**에도 함께 보관.
+- **"인스타 DM으로 보내기 위해 사연 복사"** 버튼은 보조 기능 — `copyTemplate` 형식의 글을 클립보드에 복사 → `인스타 DM 열기`(`https://ig.me/m/tarot.post.kr`)로 이동해 붙여넣기.
 - 보낸 사연함에서 사연별 복사·삭제 가능.
 
-#### 나중에 외부 전송을 켜려면 (`data/config.json`)
-```jsonc
-"letterbox": {
-  "endpoint": "https://…",          // 있으면 여기로 JSON POST {category, nickname, message, createdAt}
-  "googleFormUrl": "https://docs.google.com/forms/d/e/…/formResponse",
-  "googleFormFields": {              // 구글 폼의 entry.* ID 3개를 넣으면 폼으로도 전송
-    "category": "entry.111111111",
-    "nickname": "entry.222222222",
-    "message": "entry.333333333"
-  }
-}
-```
+#### Google Form 연결 (`data/config.json`)
+- 응답 스프레드시트는 운영 계정만 볼 수 있는 **비공개**입니다(공유 링크 없음).
+- `googleFormUrl`: 폼의 `formResponse` 주소, `googleFormFields`: 폼 공개 페이지 HTML의 `FB_PUBLIC_LOAD_DATA_`에서 읽은 `entry.*` ID.
+- 폼 문항은 모두 텍스트형(분류·사연 필수, 닉네임 선택)이고 이메일 수집이 꺼져 있어 로그인 없이 익명 제출됩니다.
+- `mode:'no-cors'`라 응답 내용은 읽지 못하고 요청이 끝나면 성공으로 간주합니다. 12초 안에 끝나지 않거나 네트워크 오류면 실패 안내(기기 보관 + 복사·DM 안내)로 바뀝니다.
 - `endpoint` 또는 `googleFormUrl`이 비어 있으면 기기 보관 + 복사 안내만 합니다.
-- 외부 전송이 실패해도 사연은 기기에 보관되고, 복사·DM 안내가 표시됩니다.
 
 ## 로컬에서 보기 / 다시 검수하기
 

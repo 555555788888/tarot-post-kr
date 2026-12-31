@@ -1,7 +1,7 @@
 /* 타로 우체국 (@tarot.post.kr) — 공식 웹사이트 스크립트
  * 1) 오늘의 편지 한 장 뽑기 (+ 결과 카드 PNG 저장)
  * 2) 내 띠 오늘의 운세 찾기 (data/zodiac.json)
- * 3) 고민 사연 우체통 (localStorage 보관 + 사연 복사 + 선택적 외부 전송)
+ * 3) 고민 사연 우체통 (Google Form 전송 + localStorage 보관 + 사연 복사)
  */
 (function () {
   'use strict';
@@ -933,16 +933,26 @@
         return { external: true, ok: true };
       }
       if (lb.googleFormUrl && lb.googleFormFields && lb.googleFormFields.message) {
+        // 구글 폼(formResponse)은 mode:'no-cors'라 응답 내용을 읽을 수 없어요.
+        // 요청이 끝없이 걸리지 않도록 12초 제한을 두고, 시간 안에 끝나지 않으면 실패로 안내합니다.
         var params = new URLSearchParams();
-        params.append(lb.googleFormFields.category || '', letter.category);
-        params.append(lb.googleFormFields.nickname || '', letter.nickname || '');
-        params.append(lb.googleFormFields.message || '', letter.message);
-        await fetch(lb.googleFormUrl, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-          body: params.toString()
-        });
+        if (lb.googleFormFields.category) params.append(lb.googleFormFields.category, letter.category);
+        if (lb.googleFormFields.nickname) params.append(lb.googleFormFields.nickname, letter.nickname || '');
+        params.append(lb.googleFormFields.message, letter.message);
+
+        var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 12000) : null;
+        try {
+          await fetch(lb.googleFormUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+            body: params.toString(),
+            signal: ctrl ? ctrl.signal : undefined
+          });
+        } finally {
+          if (timer) window.clearTimeout(timer);
+        }
         return { external: true, ok: true };
       }
     } catch (err) {
@@ -1014,9 +1024,9 @@
     var desc = $('#seal-desc');
     if (desc) {
       if (delivered && delivered.external && delivered.ok) {
-        desc.textContent = '사연이 우체통으로 접수됐어요. 답장은 인스타 DM으로 보내드릴게요.';
+        desc.textContent = '사연이 타로 우체국 우체통으로 안전하게 도착했어요. 답장은 인스타 DM으로 보내드릴게요.';
       } else if (delivered && delivered.external && !delivered.ok) {
-        desc.textContent = '지금은 외부 전송이 안 돼서 이 기기의 보낸 사연함에 보관했어요. 복사해서 인스타 DM으로 보내 주세요.';
+        desc.textContent = '지금은 전송이 잘 안 돼서 이 기기의 보낸 사연함에 보관했어요. 사연 복사 버튼으로 복사해서 인스타 DM으로 보내 주세요.';
       } else {
         desc.textContent = '사연이 이 기기의 보낸 사연함에 안전하게 보관됐어요. 인스타 DM으로 보내려면 아래 복사 버튼을 눌러 주세요.';
       }

@@ -8,11 +8,11 @@
   "letterbox": {
     "endpoint": "",
     "endpointMethod": "POST",
-    "googleFormUrl": "",
+    "googleFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSct_Ld7DT2v6Cj4YFiFt-v2TQxaXFyjYtNQVDtcYbVOXKV1eQ/formResponse",
     "googleFormFields": {
-      "category": "",
-      "nickname": "",
-      "message": ""
+      "category": "entry.1549723118",
+      "nickname": "entry.1670448470",
+      "message": "entry.495217040"
     },
     "copyTemplate": "📮 타로 우체국 고민 사연\n• 분류: {category}\n• 닉네임: {nickname}\n• 사연: {message}\n\n(인스타 DM @tarot.post.kr 로 답장드려요!)"
   },
